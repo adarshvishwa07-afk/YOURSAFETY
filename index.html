@@ -1,1 +1,162 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
+<title>Your Safety - Personal Safety Assistant</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#07152e;color:#fff;min-height:100vh}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;background:#0d2040;border-bottom:1px solid #20395d}
+.logo{font-size:23px;font-weight:bold;color:#53b7ff}
+.logo span{color:white}
+.login{background:#16345c;color:white;border:1px solid #41638d;padding:9px 15px;border-radius:8px}
+.container{max-width:850px;margin:auto;padding:20px}
+.welcome{margin:25px 0}
+.welcome h1{font-size:27px;margin-bottom:10px}
+.welcome p{color:#a9bad2;line-height:1.6}
+.sos-card{background:linear-gradient(145deg,#183b68,#102748);padding:25px;border-radius:18px;text-align:center;margin:25px 0}
+.sos-card p{color:#d2e1f4;margin:10px 0 20px}
+.sos-button{width:145px;height:145px;border-radius:50%;border:8px solid #ffaaaa;background:#e73545;color:white;font-size:27px;font-weight:bold;box-shadow:0 0 25px #e7354566}
+.note{font-size:12px;color:#bdcce0;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:20px 0}
+.card{background:#102748;border:1px solid #28466d;border-radius:13px;padding:19px}
+.card .symbol{font-size:27px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:13px;color:#a9bad2;line-height:1.5}
+.section-title{margin:28px 0 15px;font-size:20px}
+.action{margin-top:13px;background:#1d75c9;border:0;color:white;padding:10px 14px;border-radius:7px}
+.status{display:inline-block;background:#183f39;color:#65e6b1;padding:6px 10px;border-radius:20px;font-size:12px;margin-top:10px}
+footer{text-align:center;padding:25px;color:#8297b4;font-size:12px}
+input{width:100%;padding:12px;margin:8px 0;background:#07152e;color:white;border:1px solid #41638d;border-radius:8px}
+button{cursor:pointer}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.welcome h1{font-size:24px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">YOUR <span>SAFETY</span></div>
+ <button class="login" onclick="alert('Sign In feature will be added in the next version.')">Sign In</button>
+</header>
+
+<main class="container">
+
+ <section class="welcome">
+  <h1>Your Personal Safety Assistant</h1>
+  <p>आपकी सुरक्षा, आपकी प्राथमिकता। अपने परिवार और जरूरी सुरक्षा सुविधाओं को एक जगह से मैनेज करें।</p>
+  <span class="status">● Demo Version</span>
+ </section>
+
+ <section class="sos-card">
+  <h2>Emergency SOS</h2>
+  <p>आपातकाल में मदद के लिए SOS सुविधा।</p>
+  <button class="sos-button" onclick="sosDemo()">SOS</button>
+  <div class="note">यह अभी Demo है। बटन दबाने से कोई असली अलर्ट नहीं जाएगा।</div>
+ </section>
+
+ <h2 class="section-title">Safety Dashboard</h2>
+
+ <section class="grid">
+
+  <div class="card">
+   <div class="symbol">👨‍👩‍👧‍👦</div>
+   <h3>Family Contacts</h3>
+   <p>अपने परिवार और भरोसेमंद लोगों के संपर्क जोड़ें।</p>
+   <button class="action" onclick="showContacts()">Manage Contacts</button>
+  </div>
+
+  <div class="card">
+   <div class="symbol">📍</div>
+   <h3>Location Sharing</h3>
+   <p>चुने हुए परिवार के सदस्यों के साथ लोकेशन शेयर करने की सुविधा।</p>
+   <button class="action" onclick="comingSoon()">Open Location</button>
+  </div>
+
+  <div class="card">
+   <div class="symbol">🤖</div>
+   <h3>AI Assistant</h3>
+   <p>चुने हुए Messages, Audio और Videos को AI से समझने की सुविधा।</p>
+   <button class="action" onclick="comingSoon()">Open AI</button>
+  </div>
+
+  <div class="card">
+   <div class="symbol">🎙️</div>
+   <h3>Audio & Camera</h3>
+   <p>स्पष्ट अनुमति और जानकारी के साथ सुरक्षा टूल।</p>
+   <button class="action" onclick="comingSoon()">Explore Tools</button>
+  </div>
+
+  <div class="card">
+   <div class="symbol">🛡️</div>
+   <h3>Safety Monitor</h3>
+   <p>सुरक्षा सुविधाओं का Status और Control।</p>
+   <button class="action" onclick="comingSoon()">Open Monitor</button>
+  </div>
+
+  <div class="card">
+   <div class="symbol">⭐</div>
+   <h3>Premium Plans</h3>
+   <p>अधिक AI सुविधाओं और अतिरिक्त सेवाओं के लिए Premium।</p>
+   <button class="action" onclick="comingSoon()">View Plans</button>
+  </div>
+
+ </section>
+
+ <section id="contacts" class="card" style="display:none">
+  <h2>Family Contacts</h2>
+  <p>यह अभी स्थानीय Demo है। असली सुरक्षित Contact Storage बाद में जोड़ा जाएगा।</p>
+  <input id="contactName" placeholder="Contact Name">
+  <input id="contactPhone" placeholder="Mobile Number" type="tel">
+  <button class="action" onclick="addContact()">Add Contact</button>
+  <div id="contactList"></div>
+ </section>
+
+</main>
+
+<footer>
+ Your Safety © 2026 | Personal Safety & AI Assistant
+<br><br>
+Privacy • Security • User Control
+</footer>
+
+<script>
+function sosDemo(){
+ alert("यह Your Safety का Demo SOS है। अभी कोई Emergency Call या Message नहीं भेजा गया है।");
+}
+
+function comingSoon(){
+ alert("यह सुविधा अगले Development Stage में जोड़ी जाएगी।");
+}
+
+function showContacts(){
+ document.getElementById("contacts").style.display="block";
+ document.getElementById("contacts").scrollIntoView({behavior:"smooth"});
+}
+
+function addContact(){
+ const name=document.getElementById("contactName").value.trim();
+ const phone=document.getElementById("contactPhone").value.trim();
+
+ if(!name || !phone){
+  alert("कृपया नाम और मोबाइल नंबर भरें।");
+  return;
+ }
+
+ const item=document.createElement("p");
+ item.style.padding="10px";
+ item.textContent=name+" - "+phone;
+ document.getElementById("contactList").appendChild(item);
+
+ document.getElementById("contactName").value="";
+ document.getElementById("contactPhone").value="";
+}
+</script>
+
+</body>
+  </html>
+     
