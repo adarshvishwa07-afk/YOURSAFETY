@@ -206,61 +206,98 @@ $("addContactBtn").onclick = async () => {
  }catch(e){alert("Contact सेव नहीं हुआ: "+e.message);}
 };
 
+
 $("sosBtn").onclick = async () => {
- if(!currentUser) return;
- if(!contacts.length){
-  return alert("पहले कम से कम एक सहमति देने वाला Emergency Contact जोड़ें।");
- }
- const chosen = prompt(
-  "किस contact को WhatsApp संदेश भेजना है?\n"+
-  contacts.map((c,i)=>(i+1)+". "+c.name+" ("+c.phone+")").join("\n")+
-  "\n\nउसका नंबर चुनें:"
- );
- const index = Number(chosen)-1;
- if(!Number.isInteger(index) || index<0 || index>=contacts.length) return;
+  if (!currentUser) return;
 
- const contact = contacts[index];
- const consent = confirm(
-  "आपकी वर्तमान location चुने हुए contact "+contact.name+
-  " के साथ WhatsApp पर साझा करने की तैयारी होगी।\n\nक्या आप आगे बढ़ना चाहते हैं?"
- );
- if(!consent) return;
-
- if(!navigator.geolocation){
-  return alert("इस browser में location सुविधा उपलब्ध नहीं है।");
- }
-
- status("आपकी अनुमति से location प्राप्त की जा रही है...");
-
- navigator.geolocation.getCurrentPosition(async position=>{
-  try{
-   const latitude = position.coords.latitude;
-   const longitude = position.coords.longitude;
-   const mapUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
-   const message =
-    "EMERGENCY SOS from Your Safety. कृपया मुझसे संपर्क करें। मेरी location: "+mapUrl;
-
-   await addDoc(collection(db,"sosEvents"),{
-    ownerUid:currentUser.uid,
-    contactName:contact.name,
-    location:{latitude,longitude},
-    createdAt:serverTimestamp(),
-    status:"created"
-   });
-
-   status("SOS Event Firebase में सेव हुआ। WhatsApp संदेश तैयार है। कृपया WhatsApp में Send दबाएँ।");
-
-   const whatsappUrl = "https://wa.me/"+contact.phone+"?text="+encodeURIComponent(message);
-   window.open(whatsappUrl,"_blank");
-  }catch(e){
-   status("SOS Event सेव नहीं हो सका: "+e.message);
-   alert("Firebase में SOS सेव नहीं हुआ। संदेश भेजने की कोशिश न करें।");
+  if (!contacts.length) {
+    alert("पहले Emergency Contacts जोड़ें।");
+    return;
   }
- },error=>{
-  status("Location नहीं मिल सकी: "+error.message);
-  alert("Location permission दें या GPS/Internet जाँचें।");
- },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+
+  const approved = confirm(
+    "क्या आप अपनी वर्तमान Location सभी Emergency Contacts के साथ WhatsApp पर साझा करना चाहते हैं?"
+  );
+
+  if (!approved) return;
+
+  if (!navigator.geolocation) {
+    alert("आपके Browser में Location उपलब्ध नहीं है।");
+    return;
+  }
+
+  status("आपकी Location प्राप्त की जा रही है...");
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      try {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        const mapUrl =
+          `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+        const message =
+          "🚨 EMERGENCY SOS - YOUR SAFETY\n\n" +
+          "मुझे आपकी सहायता की जरूरत है। कृपया जल्द संपर्क करें।\n\n" +
+          "मेरी वर्तमान Location:\n" +
+          mapUrl;
+
+        await addDoc(collection(db, "sosEvents"), {
+          ownerUid: currentUser.uid,
+          contactNames: contacts.map(c => c.name),
+          location: { latitude, longitude },
+          createdAt: serverTimestamp(),
+          status: "created"
+        });
+
+        status("Location प्राप्त हो गई और SOS Firebase में सेव हो गया।");
+
+        let opened = 0;
+
+        for (const contact of contacts) {
+          const url =
+            "https://wa.me/" +
+            contact.phone +
+            "?text=" +
+            encodeURIComponent(message);
+
+          const newTab = window.open(url, "_blank");
+
+          if (newTab) opened++;
+        }
+
+        if (opened > 0) {
+          status(
+            "SOS Firebase में सेव हो गया। WhatsApp खोलने की कोशिश की गई। " +
+            "हर Contact को संदेश भेजने के लिए WhatsApp में Send दबाएँ।"
+          );
+        } else {
+          status(
+            "SOS सेव हो गया, लेकिन Browser ने WhatsApp खोलने से रोक दिया।"
+          );
+          alert("WhatsApp खोलने के लिए नीचे दिए गए Contacts के नंबर इस्तेमाल करें।");
+        }
+
+      } catch (error) {
+        status("Error: " + error.message);
+        alert("SOS सेव नहीं हो सका। कृपया दोबारा कोशिश करें।");
+      }
+    },
+
+    (error) => {
+      status("Location नहीं मिल सकी: " + error.message);
+      alert("Location Permission Allow करें और GPS चालू रखें।");
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+  );
 };
+ 
 </script>
 </body>
 </html>
