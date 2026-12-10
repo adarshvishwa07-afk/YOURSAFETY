@@ -1,812 +1,819 @@
+ 
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07162e">
-<title>Your Safety | Personal Safety Assistant</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>Your Safety - Personal Safety</title>
 
-<style>
-:root{
- --bg:#07162e;
- --panel:#102747;
- --panel2:#16365c;
- --blue:#2878f0;
- --cyan:#38bdf8;
- --white:#f4f8ff;
- --muted:#a9bdd7;
- --red:#e5484d;
- --green:#20b981;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Arial,Helvetica,sans-serif;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:16px}
-header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:12px 0 22px;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
- width:48px;height:48px;border-radius:15px;
- background:linear-gradient(135deg,#2878f0,#38bdf8);
- display:grid;place-items:center;font-size:27px;
-}
-.brand h1{font-size:22px;margin:0}
-.brand p{font-size:12px;color:var(--muted);margin:5px 0 0}
-.card{
- background:var(--panel);border:1px solid #24466d;
- border-radius:17px;padding:19px;margin-bottom:16px;
-}
-h2{font-size:20px;margin:0 0 15px}
-h3{font-size:16px;margin:0 0 12px}
-p{line-height:1.55}
-.muted{color:var(--muted);font-size:13px}
-input,textarea{
- width:100%;padding:13px 14px;margin:7px 0;
- border:1px solid #355779;border-radius:10px;
- background:#081b35;color:white;outline:none;
-}
-input:focus,textarea:focus{border-color:var(--cyan)}
-button{
- border:0;border-radius:10px;padding:13px 15px;
- color:white;background:var(--blue);font-weight:bold;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.btn-secondary{background:#294b70}
-.btn-danger{background:var(--red)}
-.btn-green{background:#087f5b}
-.btn-outline{
- background:transparent;border:1px solid #52749a;
-}
-.full{width:100%;margin-top:8px}
-.hidden{display:none!important}
-#status{
- padding:10px 12px;border-radius:9px;
- color:#bfdbfe;background:#102747;
- font-size:13px;margin:12px 0;
- overflow-wrap:anywhere;
-}
-#status:empty{display:none}
-.auth-wrap{max-width:480px;margin:20px auto}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tabs button{flex:1}
-.tab-active{background:#2878f0}
-.section-title{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:13px;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
-}
-.feature{
- background:var(--panel2);padding:16px;
- border-radius:13px;border:1px solid #31547a;
-}
-.feature .emoji{font-size:26px}
-.feature h3{margin:9px 0 5px}
-.feature p{font-size:12px;color:var(--muted);margin:0}
-.nav{
- display:flex;gap:8px;overflow-x:auto;
- padding:5px 0 15px;
-}
-.nav button{white-space:nowrap;background:#17365a}
-.nav button.active{background:var(--blue)}
-.contact-item{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
- background:#17365a;padding:12px;border-radius:10px;
- margin:8px 0;
-}
-.contact-item div{min-width:0;overflow-wrap:anywhere}
-.contact-item button{padding:8px 10px;background:#9f3039}
-.status-pill{
- display:inline-block;padding:5px 9px;border-radius:20px;
- background:#164e3b;color:#86efac;font-size:11px;
-}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-hr{border:0;border-top:1px solid #29496c;margin:18px 0}
-@media(max-width:600px){
- .grid{grid-template-columns:1fr}
- .app{padding:12px}
- .brand h1{font-size:19px}
- header{align-items:flex-start}
-}
-</style>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #081426;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 18px;
+      background: #10233d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #263d5b;
+    }
+
+    header h1 {
+      color: #4db8ff;
+      font-size: 23px;
+    }
+
+    button {
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #1685db;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #263d5b;
+    }
+
+    .danger {
+      background: #d9364f;
+    }
+
+    .success {
+      background: #13865c;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    .card {
+      background: #10233d;
+      border: 1px solid #263d5b;
+      border-radius: 13px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #69c5ff;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 7px 0 12px;
+      border: 1px solid #38516f;
+      background: #081426;
+      color: white;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4db8ff;
+    }
+
+    label {
+      font-size: 14px;
+      color: #d4e4f5;
+    }
+
+    .full {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .tabs button {
+      flex: 1;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #172e4b;
+      padding: 12px;
+      margin-top: 9px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item button {
+      flex-shrink: 0;
+    }
+
+    .muted {
+      color: #aabbd0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status {
+      margin-top: 12px;
+      color: #9ed5ff;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-name {
+      font-size: 23px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .grid button {
+      min-height: 65px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8fa5bd;
+      font-size: 12px;
+    }
+
+    @media(max-width: 500px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="app">
 
 <header>
- <div class="brand">
-  <div class="brand-icon">🛡️</div>
-  <div>
-   <h1>Your Safety</h1>
-   <p>Personal Safety & AI Assistant</p>
-  </div>
- </div>
- <span class="status-pill">Version 1.0</span>
+  <h1>Your Safety</h1>
+  <button class="secondary" id="languageBtn">English</button>
 </header>
 
-<div id="status" role="status" aria-live="polite"></div>
+<main>
 
-<!-- LOGIN / SIGNUP -->
-<section id="authScreen" class="auth-wrap">
- <div class="card">
-  <h2>Welcome to Your Safety</h2>
-  <p class="muted">अपना अकाउंट बनाएं या लॉगिन करें।</p>
+  <!-- AUTH SECTION -->
+  <section id="authSection" class="card">
+    <h2 data-i18n="welcome">Your Safety में आपका स्वागत है</h2>
 
-  <div class="tabs">
-   <button id="showLogin" class="tab-active">Login</button>
-   <button id="showSignup" class="btn-secondary">Sign Up</button>
-  </div>
+    <div class="tabs">
+      <button id="loginTab" data-i18n="login">Login</button>
+      <button id="signupTab" class="secondary" data-i18n="signup">Sign Up</button>
+    </div>
 
-  <div id="emailPanel">
-   <label class="muted" for="email">Email Address</label>
-   <input id="email" type="email" placeholder="Enter your email"
-    autocomplete="email">
+    <form id="loginForm">
+      <label data-i18n="email">Email</label>
+      <input id="loginEmail" type="email" placeholder="Enter your email" required>
 
-   <label class="muted" for="password">Password</label>
-   <input id="password" type="password" placeholder="Enter password"
-    autocomplete="current-password">
+      <label data-i18n="password">Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter password" required>
 
-   <button id="emailLoginBtn" class="full">Login</button>
-   <button id="emailSignupBtn" class="full hidden">Create Account</button>
-   <button id="resetPasswordBtn" class="full btn-outline">
-    Forgot Password?
-   </button>
-  </div>
+      <button class="full" type="submit" data-i18n="login">Login</button>
+    </form>
 
-  <hr>
+    <form id="signupForm" class="hidden">
+      <label data-i18n="name">Your Name</label>
+      <input id="signupName" type="text" placeholder="Enter your name" required maxlength="60">
 
-  <h3>Phone OTP Login</h3>
-  <p class="muted">
-   Country code के साथ नंबर लिखें, जैसे +91XXXXXXXXXX।
-   SMS भेजने पर शुल्क लग सकता है।
-  </p>
-  <input id="phone" type="tel" placeholder="+91XXXXXXXXXX"
-   autocomplete="tel">
-  <div id="recaptcha-container"></div>
-  <button id="sendOtpBtn" class="full btn-secondary">Send OTP</button>
+      <label data-i18n="age">Your Age</label>
+      <input id="signupAge" type="number" placeholder="Enter your age" min="1" max="120" required>
 
-  <div id="otpPanel" class="hidden">
-   <input id="otp" type="text" inputmode="numeric"
-    placeholder="Enter OTP">
-   <button id="verifyOtpBtn" class="full">Verify OTP</button>
-  </div>
- </div>
-</section>
+      <label data-i18n="email">Email</label>
+      <input id="signupEmail" type="email" placeholder="Enter your email" required>
 
-<!-- MAIN APP -->
-<main id="mainApp" class="hidden">
+      <label data-i18n="password">Password</label>
+      <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
 
- <div class="card">
-  <div class="section-title">
-   <div>
-    <h2 id="welcomeText">Your Dashboard</h2>
-    <p class="muted" id="userEmail"></p>
-   </div>
-   <button id="logoutBtn" class="btn-secondary">Logout</button>
-  </div>
-  <span class="status-pill">Account Connected</span>
- </div>
+      <button class="full" type="submit" data-i18n="createAccount">Create Account</button>
+    </form>
 
- <nav class="nav">
-  <button class="active" data-page="homePage">Home</button>
-  <button data-page="contactsPage">Contacts</button>
-  <button data-page="locationPage">Location</button>
-  <button data-page="aiPage">AI Assistant</button>
-  <button data-page="settingsPage">Settings</button>
- </nav>
+    <p id="authMessage" class="status"></p>
+    <p class="muted" data-i18n="accountNote">
+      अपना अकाउंट सुरक्षित रखने के लिए अपना पासवर्ड किसी के साथ साझा न करें।
+    </p>
+  </section>
 
- <!-- HOME -->
- <section id="homePage" class="page">
-  <div class="card">
-   <h2>Emergency SOS</h2>
-   <p class="muted">
-    यह अभी Demo है। बटन दबाने से किसी को कॉल या मैसेज नहीं जाएगा।
-   </p>
-   <button id="sosBtn" class="full btn-danger">
-    🚨 SOS DEMO
-   </button>
-  </div>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
 
-  <div class="grid">
-   <div class="feature">
-    <div class="emoji">👨‍👩‍👧</div>
-    <h3>Family Contacts</h3>
-    <p>अपने Emergency Contacts जोड़ें।</p>
-   </div>
-   <div class="feature">
-    <div class="emoji">📍</div>
-    <h3>Location</h3>
-    <p>Permission मिलने पर अपनी Location देखें।</p>
-   </div>
-   <div class="feature">
-    <div class="emoji">🤖</div>
-    <h3>AI Assistant</h3>
-    <p>AI फीचर आगे सुरक्षित Backend से जुड़ेगा।</p>
-   </div>
-   <div class="feature">
-    <div class="emoji">🎙️</div>
-    <h3>Audio & Camera</h3>
-    <p>फीचर अभी उपलब्ध नहीं है।</p>
-   </div>
-   <div class="feature">
-    <div class="emoji">🔐</div>
-    <h3>Safety Monitor</h3>
-    <p>Security Settings आगे जोड़ी जाएंगी।</p>
-   </div>
-   <div class="feature">
-    <div class="emoji">⭐</div>
-    <h3>Premium Plans</h3>
-    <p>Plans और Payment आगे जोड़े जाएंगे।</p>
-   </div>
-  </div>
- </section>
+    <div class="card">
+      <p class="muted" data-i18n="welcomeBack">Welcome back</p>
+      <div id="dashboardName" class="profile-name">User</div>
+      <p id="dashboardEmail" class="muted"></p>
+      <button class="danger full" id="logoutBtn" data-i18n="logout">Logout</button>
+    </div>
 
- <!-- CONTACTS -->
- <section id="contactsPage" class="page hidden">
-  <div class="card">
-   <h2>Emergency Contacts</h2>
-   <p class="muted">
-    Contacts अभी इसी Browser में सेव होंगे, Firebase Database में नहीं।
-   </p>
-   <input id="contactName" placeholder="Contact Name">
-   <input id="contactNumber" type="tel" placeholder="Mobile Number">
-   <button id="addContactBtn" class="full">Add Contact</button>
-   <div id="contactList"></div>
-  </div>
- </section>
+    <!-- PROFILE -->
+    <div class="card">
+      <h2 data-i18n="profile">My Profile</h2>
 
- <!-- LOCATION -->
- <section id="locationPage" class="page hidden">
-  <div class="card">
-   <h2>Location Sharing</h2>
-   <p class="muted">
-    Location देखने के लिए Browser Permission जरूरी है।
-    तुम्हारी Location अपने आप किसी को नहीं भेजी जाएगी।
-   </p>
-   <button id="getLocationBtn" class="full">
-    📍 Get My Location
-   </button>
-   <p id="locationResult" class="muted"></p>
-  </div>
- </section>
+      <form id="profileForm">
+        <label data-i18n="name">Your Name</label>
+        <input id="profileName" type="text" maxlength="60" required>
 
- <!-- AI -->
- <section id="aiPage" class="page hidden">
-  <div class="card">
-   <h2>AI Safety Assistant</h2>
-   <p class="muted">
-    AI Assistant का Backend अभी जुड़ा नहीं है।
-    इसे सुरक्षित API Backend से जोड़ा जाएगा।
-   </p>
-   <textarea rows="4" placeholder="AI Assistant feature coming soon..."
-    disabled></textarea>
-   <button class="full btn-secondary" disabled>Coming Soon</button>
-  </div>
- </section>
+        <label data-i18n="age">Your Age</label>
+        <input id="profileAge" type="number" min="1" max="120" required>
 
- <!-- SETTINGS -->
- <section id="settingsPage" class="page hidden">
-  <div class="card">
-   <h2>Account Settings</h2>
-   <p id="settingsEmail" class="muted"></p>
-   <p class="muted">
-    Your Safety Version 1.0
-   </p>
-   <button id="settingsLogoutBtn" class="full btn-secondary">
-    Logout
-   </button>
-  </div>
-  <div class="card">
-   <h3>Privacy & Safety</h3>
-   <p class="muted">
-    Camera, Microphone और Location का उपयोग केवल स्पष्ट अनुमति
-    और User की जानकारी के साथ किया जाना चाहिए।
-   </p>
-  </div>
- </section>
+        <button class="full" type="submit" data-i18n="saveProfile">Save Profile</button>
+      </form>
 
+      <p id="profileMessage" class="status"></p>
+    </div>
+
+    <!-- EMERGENCY CONTACTS -->
+    <div class="card">
+      <h2 data-i18n="contacts">Emergency Contacts</h2>
+      <p class="muted" data-i18n="contactsNote">
+        अपने भरोसेमंद लोगों के नाम और फोन नंबर सेव करें।
+      </p>
+
+      <form id="contactForm">
+        <label data-i18n="contactName">Contact Name</label>
+        <input id="contactName" type="text" maxlength="60" required>
+
+        <label data-i18n="phoneNumber">Phone Number</label>
+        <input id="contactPhone" type="tel" maxlength="20" required>
+
+        <button class="full" type="submit" data-i18n="addContact">Add Contact</button>
+      </form>
+
+      <div id="contactsList"></div>
+      <p id="contactMessage" class="status"></p>
+    </div>
+
+    <!-- SAFETY TOOLS -->
+    <div class="card">
+      <h2 data-i18n="safetyTools">Safety Tools</h2>
+
+      <div class="grid">
+        <button class="danger" id="sosBtn" data-i18n="sos">SOS Demo</button>
+        <button class="success" id="locationBtn" data-i18n="location">Get My Location</button>
+      </div>
+
+      <p id="safetyMessage" class="status"></p>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="about">About Your Safety</h2>
+      <p class="muted" data-i18n="aboutText">
+        Your Safety एक Personal Safety प्रोजेक्ट है। यह अभी शुरुआती version है।
+        SOS Demo वास्तविक emergency alert नहीं भेजता और Location अपने आप किसी को share नहीं होती।
+      </p>
+    </div>
+
+  </section>
 </main>
 
-<div class="footer">
- Your Safety © 2026 | Personal Safety & AI Assistant
-</div>
-</div>
+<footer>
+  Your Safety © 2026
+</footer>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- signOut,
- onAuthStateChanged,
- RecaptchaVerifier,
- signInWithPhoneNumber
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
- getFirestore,
- collection,
- addDoc,
- onSnapshot,
- deleteDoc,
- doc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-/* YOUR FIREBASE CONFIG */
-const firebaseConfig = {
- apiKey: "AIzaSyAQ51R82wbNxdF455HFtXHRlLfSXJxvw_Q",
- authDomain: "yoursafety-92239.firebaseapp.com",
- projectId: "yoursafety-92239",
- storageBucket: "yoursafety-92239.firebasestorage.app",
- messagingSenderId: "429576858851",
- appId: "1:429576858851:web:b652cda64fab338b73a9d6"
-};
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+  } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-function showStatus(message) {
- $("status").textContent = message;
-}
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    collection,
+    addDoc,
+    onSnapshot,
+    deleteDoc,
+    serverTimestamp
+  } from
+    "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-function friendlyError(error) {
- const messages = {
-  "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
-  "auth/invalid-email":"Email सही नहीं है।",
-  "auth/weak-password":"Password कम से कम 6 अक्षरों का रखें।",
-  "auth/invalid-credential":"Email या Password सही नहीं है।",
-  "auth/user-not-found":"इस Email से अकाउंट नहीं मिला।",
-  "auth/wrong-password":"Password सही नहीं है।",
-  "auth/too-many-requests":"बहुत ज्यादा कोशिशें हुई हैं। बाद में कोशिश करें।",
-  "auth/network-request-failed":"Internet Connection चेक करें।",
-  "auth/unauthorized-domain":"यह Website Firebase Authorized Domains में जोड़ें।",
-  "auth/invalid-phone-number":"Country code सहित सही Phone Number डालें।",
-  "auth/invalid-verification-code":"OTP सही नहीं है।",
-  "auth/code-expired":"OTP की समय-सीमा समाप्त हो गई है।"
- };
- return messages[error.code] || error.message || "कुछ समस्या हुई।";
-}
 
-/* LOGIN AND SIGNUP TABS */
-$("showLogin").onclick = () => {
- $("showLogin").classList.add("tab-active");
- $("showSignup").classList.remove("tab-active");
- $("showSignup").classList.add("btn-secondary");
- $("emailLoginBtn").classList.remove("hidden");
- $("emailSignupBtn").classList.add("hidden");
- $("password").autocomplete = "current-password";
- showStatus("");
-};
-
-$("showSignup").onclick = () => {
- $("showSignup").classList.add("tab-active");
- $("showSignup").classList.remove("btn-secondary");
- $("showLogin").classList.remove("tab-active");
- $("emailLoginBtn").classList.add("hidden");
- $("emailSignupBtn").classList.remove("hidden");
- $("password").autocomplete = "new-password";
- showStatus("");
-};
-
-/* EMAIL SIGNUP */
-$("emailSignupBtn").onclick = async () => {
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if(!email || !password) {
-  showStatus("Email और Password दोनों भरें।");
-  return;
- }
-
- try {
-  await createUserWithEmailAndPassword(auth,email,password);
-  showStatus("Account successfully created!");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-};
-
-/* EMAIL LOGIN */
-$("emailLoginBtn").onclick = async () => {
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if(!email || !password) {
-  showStatus("Email और Password भरें।");
-  return;
- }
-
- try {
-  await signInWithEmailAndPassword(auth,email,password);
-  showStatus("Login successful!");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-};
-
-/* PASSWORD RESET */
-$("resetPasswordBtn").onclick = async () => {
- const email = $("email").value.trim();
-
- if(!email) {
-  showStatus("पहले अपना Email लिखें।");
-  return;
- }
-
- try {
-  await sendPasswordResetEmail(auth,email);
-  showStatus("Password reset link आपके Email पर भेजा गया है।");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-};
-
-/* AUTH STATE */
-onAuthStateChanged(auth,user => {
- if(user) {
-  $("authScreen").classList.add("hidden");
-  $("mainApp").classList.remove("hidden");
-
-  const userLabel = user.email || user.phoneNumber || "User";
-  $("userEmail").textContent = userLabel;
-  $("settingsEmail").textContent = "Logged in: " + userLabel;
-  $("welcomeText").textContent = "Welcome to Your Safety";
- } else {
-  $("authScreen").classList.remove("hidden");
-  $("mainApp").classList.add("hidden");
- }
-});
-
-/* LOGOUT */
-async function logoutUser() {
- try {
-  await signOut(auth);
-  showStatus("आप Logout हो गए हैं।");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-}
-
-$("logoutBtn").onclick = logoutUser;
-$("settingsLogoutBtn").onclick = logoutUser;
-
-/* PHONE OTP - FIREBASE RECAPTCHA */
-let recaptchaVerifier = null;
-let confirmationResult = null;
-
-$("sendOtpBtn").onclick = async () => {
- const phone = $("phone").value.trim();
-
- if(!phone) {
-  showStatus("पहले Phone Number लिखें।");
-  return;
- }
-
- if(!/^\+[1-9]\d{7,14}$/.test(phone)) {
-  showStatus("Country code के साथ नंबर लिखें। उदाहरण: +91XXXXXXXXXX");
-  return;
- }
-
- $("sendOtpBtn").disabled = true;
-
- try {
-  if(!recaptchaVerifier) {
-   recaptchaVerifier = new RecaptchaVerifier(
-    auth,
-    "recaptcha-container",
-    {size:"normal"}
-   );
-  }
-
-  await recaptchaVerifier.render();
-
-  confirmationResult = await signInWithPhoneNumber(
-   auth,
-   phone,
-   recaptchaVerifier
-  );
-
-  $("otpPanel").classList.remove("hidden");
-  showStatus("OTP भेज दिया गया है। अपना OTP दर्ज करें।");
- } catch(error) {
-  showStatus(friendlyError(error));
-
-  if(recaptchaVerifier) {
-   recaptchaVerifier.clear();
-   recaptchaVerifier = null;
-  }
- } finally {
-  $("sendOtpBtn").disabled = false;
- }
-};
-
-/* VERIFY OTP */
-$("verifyOtpBtn").onclick = async () => {
- const otp = $("otp").value.trim();
-
- if(!confirmationResult) {
-  showStatus("पहले OTP भेजें।");
-  return;
- }
-
- if(!otp) {
-  showStatus("OTP दर्ज करें।");
-  return;
- }
-
- try {
-  await confirmationResult.confirm(otp);
-  confirmationResult = null;
-  $("otpPanel").classList.add("hidden");
-  showStatus("Phone Login Successful!");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-};
-
-/* NAVIGATION */
-document.querySelectorAll(".nav button").forEach(button => {
- button.addEventListener("click",() => {
-  document.querySelectorAll(".nav button").forEach(b => {
-   b.classList.remove("active");
-  });
-
-  document.querySelectorAll(".page").forEach(page => {
-   page.classList.add("hidden");
-  });
-
-  button.classList.add("active");
-  $(button.dataset.page).classList.remove("hidden");
- });
-});
- /* EMERGENCY CONTACTS - FIRESTORE */
-
-let contactsUnsubscribe = null;
-let firestoreContacts = [];
-
-function stopContactsListener() {
- if (contactsUnsubscribe) {
-  contactsUnsubscribe();
-  contactsUnsubscribe = null;
- }
- firestoreContacts = [];
- renderContacts();
-}
-
-function startContactsListener(user) {
- stopContactsListener();
-
- const contactsRef = collection(
-  db, "users", user.uid, "contacts"
- );
-
- contactsUnsubscribe = onSnapshot(
-  contactsRef,
-  snapshot => {
-   firestoreContacts = snapshot.docs.map(item => ({
-    id: item.id,
-    ...item.data()
-   }));
-   renderContacts();
-  },
-  error => {
-   showStatus("Contacts लोड नहीं हुए: " + error.message);
-  }
- );
-}
-
-function renderContacts() {
- const list = $("contactList");
- list.replaceChildren();
-
- if (firestoreContacts.length === 0) {
-  const message = document.createElement("p");
-  message.className = "muted";
-  message.textContent = "अभी कोई Contact नहीं जोड़ा गया है।";
-  list.appendChild(message);
-  return;
- }
-
- firestoreContacts.forEach(contact => {
-  const item = document.createElement("div");
-  item.className = "contact-item";
-
-  const details = document.createElement("div");
-  details.textContent = contact.name + " — " + contact.number;
-
-  const remove = document.createElement("button");
-  remove.textContent = "Remove";
-
-  remove.onclick = async () => {
-   const user = auth.currentUser;
-   if (!user) return;
-
-   try {
-    await deleteDoc(doc(
-     db, "users", user.uid, "contacts", contact.id
-    ));
-    showStatus("Contact हटा दिया गया।");
-   } catch(error) {
-    showStatus(friendlyError(error));
-   }
+  // FIREBASE CONFIGURATION
+  const firebaseConfig = {
+    apiKey: "AIzaSyAQ51R82wbNxdF455HFtXHRlLfSXJxvw_Q",
+    authDomain: "yoursafety-92239.firebaseapp.com",
+    projectId: "yoursafety-92239",
+    storageBucket: "yoursafety-92239.firebasestorage.app",
+    messagingSenderId: "429576858851",
+    appId: "1:429576858851:web:b652cda64fab338b73a9d6"
   };
 
-  item.append(details, remove);
-  list.appendChild(item);
- });
-}
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-$("addContactBtn").onclick = async () => {
- const user = auth.currentUser;
- const name = $("contactName").value.trim();
- const number = $("contactNumber").value.trim();
 
- if (!user) {
-  showStatus("पहले Login करें।");
-  return;
- }
+  // LANGUAGE SYSTEM
+  const translations = {
+    hi: {
+      welcome: "Your Safety में आपका स्वागत है",
+      login: "लॉगिन",
+      signup: "साइन अप",
+      email: "ईमेल",
+      password: "पासवर्ड",
+      name: "आपका नाम",
+      age: "आपकी उम्र",
+      createAccount: "अकाउंट बनाएं",
+      accountNote: "अपना पासवर्ड किसी के साथ साझा न करें।",
+      welcomeBack: "वापसी पर स्वागत है",
+      logout: "लॉगआउट",
+      profile: "मेरी प्रोफाइल",
+      saveProfile: "प्रोफाइल सेव करें",
+      contacts: "इमरजेंसी कॉन्टैक्ट",
+      contactsNote: "अपने भरोसेमंद लोगों के नाम और फोन नंबर सेव करें।",
+      contactName: "कॉन्टैक्ट का नाम",
+      phoneNumber: "फोन नंबर",
+      addContact: "कॉन्टैक्ट जोड़ें",
+      safetyTools: "सेफ्टी टूल्स",
+      sos: "SOS डेमो",
+      location: "मेरी लोकेशन देखें",
+      about: "Your Safety के बारे में",
+      aboutText: "Your Safety एक Personal Safety प्रोजेक्ट है। SOS Demo वास्तविक emergency alert नहीं भेजता और Location अपने आप किसी को share नहीं होती।"
+    },
 
- if (!name || !number) {
-  showStatus("Contact Name और Number भरें।");
-  return;
- }
-
- try {
-  await addDoc(
-   collection(db, "users", user.uid, "contacts"),
-   {
-    name,
-    number,
-    createdAt: serverTimestamp()
-   }
-  );
-
-  $("contactName").value = "";
-  $("contactNumber").value = "";
-  showStatus("Contact Firebase में सेव हो गया!");
- } catch(error) {
-  showStatus(friendlyError(error));
- }
-};
-function readContacts() {
- try {
-  const saved = JSON.parse(
-   localStorage.getItem("yourSafetyContacts") || "[]"
-  );
-  return Array.isArray(saved) ? saved : [];
- } catch {
-  return [];
- }
-}
-
-function renderContacts() {
- const list = $("contactList");
- list.replaceChildren();
-
- const contacts = readContacts();
-
- if(contacts.length === 0) {
-  const message = document.createElement("p");
-  message.className = "muted";
-  message.textContent = "अभी कोई Contact नहीं जोड़ा गया है।";
-  list.appendChild(message);
-  return;
- }
-
- contacts.forEach((contact,index) => {
-  const item = document.createElement("div");
-  item.className = "contact-item";
-
-  const details = document.createElement("div");
-  details.textContent = contact.name + " — " + contact.number;
-
-  const remove = document.createElement("button");
-  remove.textContent = "Remove";
-  remove.onclick = () => {
-   const updated = readContacts();
-   updated.splice(index,1);
-   localStorage.setItem(
-    "yourSafetyContacts",
-    JSON.stringify(updated)
-   );
-   renderContacts();
-   showStatus("Contact हटा दिया गया।");
+    en: {
+      welcome: "Welcome to Your Safety",
+      login: "Login",
+      signup: "Sign Up",
+      email: "Email",
+      password: "Password",
+      name: "Your Name",
+      age: "Your Age",
+      createAccount: "Create Account",
+      accountNote: "Never share your password with anyone.",
+      welcomeBack: "Welcome back",
+      logout: "Logout",
+      profile: "My Profile",
+      saveProfile: "Save Profile",
+      contacts: "Emergency Contacts",
+      contactsNote: "Save the names and phone numbers of people you trust.",
+      contactName: "Contact Name",
+      phoneNumber: "Phone Number",
+      addContact: "Add Contact",
+      safetyTools: "Safety Tools",
+      sos: "SOS Demo",
+      location: "Get My Location",
+      about: "About Your Safety",
+      aboutText: "Your Safety is a Personal Safety project. SOS Demo does not send real emergency alerts and your location is not automatically shared."
+    }
   };
 
-  item.append(details,remove);
-  list.appendChild(item);
- });
-}
+  let currentLanguage = localStorage.getItem("ys-language") || "hi";
 
-$("addContactBtn").onclick = () => {
- const name = $("contactName").value.trim();
- const number = $("contactNumber").value.trim();
+  function t(key) {
+    return translations[currentLanguage][key] || key;
+  }
 
- if(!name || !number) {
-  showStatus("Contact Name और Number भरें।");
-  return;
- }
+  function applyLanguage() {
+    document.documentElement.lang = currentLanguage;
 
- const contacts = readContacts();
- contacts.push({name,number});
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+      const key = element.dataset.i18n;
+      element.textContent = t(key);
+    });
 
- localStorage.setItem(
-  "yourSafetyContacts",
-  JSON.stringify(contacts)
- );
+    document.getElementById("languageBtn").textContent =
+      currentLanguage === "hi" ? "English" : "हिन्दी";
 
- $("contactName").value = "";
- $("contactNumber").value = "";
- renderContacts();
- showStatus("Contact इस Browser में सेव हो गया।");
-};
+    document.getElementById("loginEmail").placeholder =
+      currentLanguage === "hi" ? "अपना ईमेल लिखें" : "Enter your email";
 
-renderContacts();
+    document.getElementById("loginPassword").placeholder =
+      currentLanguage === "hi" ? "पासवर्ड लिखें" : "Enter password";
 
-/* SOS DEMO */
-$("sosBtn").onclick = () => {
- const confirmed = confirm(
-  "यह केवल Demo है। कोई Emergency Alert नहीं भेजा जाएगा। आगे बढ़ें?"
- );
+    document.getElementById("signupName").placeholder =
+      currentLanguage === "hi" ? "अपना नाम लिखें" : "Enter your name";
 
- if(confirmed) {
-  alert("Your Safety SOS Demo. यह वास्तविक Emergency Service नहीं है।");
- }
-};
+    document.getElementById("signupAge").placeholder =
+      currentLanguage === "hi" ? "अपनी उम्र लिखें" : "Enter your age";
 
-/* LOCATION */
-$("getLocationBtn").onclick = () => {
- if(!navigator.geolocation) {
-  showStatus("इस Browser में Location उपलब्ध नहीं है।");
-  return;
- }
+    document.getElementById("signupEmail").placeholder =
+      currentLanguage === "hi" ? "अपना ईमेल लिखें" : "Enter your email";
 
- $("locationResult").textContent = "Location प्राप्त हो रही है...";
+    document.getElementById("signupPassword").placeholder =
+      currentLanguage === "hi" ? "कम से कम 6 अक्षर" : "At least 6 characters";
 
- navigator.geolocation.getCurrentPosition(
-  position => {
-   const lat = position.coords.latitude;
-   const lon = position.coords.longitude;
+    document.getElementById("contactName").placeholder =
+      currentLanguage === "hi" ? "नाम लिखें" : "Enter contact name";
 
-   $("locationResult").textContent =
-    "Latitude: " + lat + " | Longitude: " + lon;
+    document.getElementById("contactPhone").placeholder =
+      currentLanguage === "hi" ? "फोन नंबर लिखें" : "Enter phone number";
+  }
 
-   const link = document.createElement("a");
-   link.href = "https://www.google.com/maps?q=" +
-    encodeURIComponent(lat + "," + lon);
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-   link.textContent = "Open Location in Maps";
-   link.style.display = "block";
-   link.style.color = "#7dd3fc";
-   link.style.marginTop = "10px";
+  document.getElementById("languageBtn").addEventListener("click", () => {
+    currentLanguage = currentLanguage === "hi" ? "en" : "hi";
+    localStorage.setItem("ys-language", currentLanguage);
+    applyLanguage();
+  });
 
-   $("locationResult").appendChild(link);
-  },
-  error => {
-   $("locationResult").textContent =
-    "Location नहीं मिली। Browser Permission चेक करें।";
-  },
-  {enableHighAccuracy:true,timeout:15000,maximumAge:0}
- );
-};
+  applyLanguage();
+
+
+  // AUTH TABS
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+
+  document.getElementById("loginTab").onclick = () => {
+    loginForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+    document.getElementById("loginTab").classList.remove("secondary");
+    document.getElementById("signupTab").classList.add("secondary");
+    showMessage("authMessage", "");
+  };
+
+  document.getElementById("signupTab").onclick = () => {
+    signupForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    document.getElementById("signupTab").classList.remove("secondary");
+    document.getElementById("loginTab").classList.add("secondary");
+    showMessage("authMessage", "");
+  };
+
+
+  function showMessage(id, message) {
+    document.getElementById(id).textContent = message;
+  }
+
+  function errorText(error) {
+    const messages = {
+      "auth/email-already-in-use": "यह Email पहले से इस्तेमाल हो रहा है।",
+      "auth/invalid-email": "Email सही नहीं है।",
+      "auth/weak-password": "Password कम से कम 6 अक्षर का होना चाहिए।",
+      "auth/invalid-credential": "Email या Password सही नहीं है।",
+      "permission-denied": "Firebase Rules ने इस काम की अनुमति नहीं दी।"
+    };
+
+    if (currentLanguage === "en") {
+      const english = {
+        "auth/email-already-in-use": "This email is already registered.",
+        "auth/invalid-email": "Please enter a valid email.",
+        "auth/weak-password": "Password must be at least 6 characters.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "permission-denied": "Firebase Rules did not allow this action."
+      };
+      return english[error.code] || error.message;
+    }
+
+    return messages[error.code] || error.message;
+  }
+
+
+  // SIGN UP
+  signupForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const age = Number(document.getElementById("signupAge").value);
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (!name || !Number.isInteger(age) || age < 1 || age > 120) {
+      showMessage("authMessage",
+        currentLanguage === "hi" ? "सही नाम और उम्र भरें।" : "Enter a valid name and age.");
+      return;
+    }
+
+    try {
+      showMessage("authMessage",
+        currentLanguage === "hi" ? "अकाउंट बनाया जा रहा है..." : "Creating account...");
+
+      const credential = await createUserWithEmailAndPassword(auth, email, password);
+
+      await setDoc(doc(db, "users", credential.user.uid), {
+        name,
+        age,
+        email,
+        createdAt: serverTimestamp()
+      }, { merge: true });
+
+      showMessage("authMessage",
+        currentLanguage === "hi" ? "अकाउंट बन गया!" : "Account created!");
+
+    } catch (error) {
+      showMessage("authMessage", errorText(error));
+    }
+  });
+
+
+  // LOGIN
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+      showMessage("authMessage",
+        currentLanguage === "hi" ? "लॉगिन हो रहा है..." : "Logging in...");
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+    } catch (error) {
+      showMessage("authMessage", errorText(error));
+    }
+  });
+
+
+  // LOGOUT
+  document.getElementById("logoutBtn").onclick = async () => {
+    await signOut(auth);
+  };
+
+
+  // AUTH STATE AND DASHBOARD
+  let unsubscribeContacts = null;
+
+  onAuthStateChanged(auth, async (user) => {
+
+    if (unsubscribeContacts) {
+      unsubscribeContacts();
+      unsubscribeContacts = null;
+    }
+
+    if (!user) {
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("dashboard").classList.add("hidden");
+      return;
+    }
+
+    document.getElementById("authSection").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("dashboardEmail").textContent =
+      user.email || "";
+
+    try {
+      const profileRef = doc(db, "users", user.uid);
+      const profileSnap = await getDoc(profileRef);
+
+      let profile = profileSnap.exists() ? profileSnap.data() : {};
+
+      if (!profile.name) {
+        profile = {
+          name: "",
+          age: ""
+        };
+      }
+
+      document.getElementById("profileName").value = profile.name || "";
+      document.getElementById("profileAge").value = profile.age || "";
+
+      document.getElementById("dashboardName").textContent =
+        profile.name || (currentLanguage === "hi" ? "प्रोफाइल पूरी करें" : "Complete your profile");
+
+    } catch (error) {
+      showMessage("profileMessage", errorText(error));
+    }
+
+    loadContacts(user.uid);
+  });
+
+
+  // SAVE PROFILE
+  document.getElementById("profileForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const name = document.getElementById("profileName").value.trim();
+    const age = Number(document.getElementById("profileAge").value);
+
+    if (!name || !Number.isInteger(age) || age < 1 || age > 120) {
+      showMessage("profileMessage",
+        currentLanguage === "hi" ? "सही नाम और उम्र भरें।" : "Enter a valid name and age.");
+      return;
+    }
+
+    try {
+      await setDoc(doc(db, "users", user.uid), {
+        name,
+        age,
+        email: user.email || "",
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      document.getElementById("dashboardName").textContent = name;
+
+      showMessage("profileMessage",
+        currentLanguage === "hi" ? "प्रोफाइल सेव हो गई।" : "Profile saved successfully.");
+
+    } catch (error) {
+      showMessage("profileMessage", errorText(error));
+    }
+  });
+
+
+  // EMERGENCY CONTACTS - FIRESTORE
+  function loadContacts(uid) {
+    const contactsRef = collection(db, "users", uid, "contacts");
+
+    unsubscribeContacts = onSnapshot(contactsRef, (snapshot) => {
+      const list = document.getElementById("contactsList");
+      list.innerHTML = "";
+
+      if (snapshot.empty) {
+        list.textContent = currentLanguage === "hi"
+          ? "अभी कोई कॉन्टैक्ट सेव नहीं है।"
+          : "No contacts saved yet.";
+        return;
+      }
+
+      snapshot.forEach((contactDoc) => {
+        const contact = contactDoc.data();
+
+        const item = document.createElement("div");
+        item.className = "contact-item";
+
+        const details = document.createElement("div");
+
+        const contactTitle = document.createElement("strong");
+        contactTitle.textContent = contact.name || "";
+
+        const phone = document.createElement("p");
+        phone.className = "muted";
+        phone.textContent = contact.phone || "";
+
+        details.append(contactTitle, phone);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "danger";
+        deleteButton.textContent = currentLanguage === "hi" ? "हटाएं" : "Delete";
+
+        deleteButton.onclick = async () => {
+          const confirmed = confirm(
+            currentLanguage === "hi"
+              ? "क्या आप यह कॉन्टैक्ट हटाना चाहते हैं?"
+              : "Delete this contact?"
+          );
+
+          if (!confirmed) return;
+
+          try {
+            await deleteDoc(doc(db, "users", uid, "contacts", contactDoc.id));
+          } catch (error) {
+            showMessage("contactMessage", errorText(error));
+          }
+        };
+
+        item.append(details, deleteButton);
+        list.appendChild(item);
+      });
+
+    }, (error) => {
+      showMessage("contactMessage", errorText(error));
+    });
+  }
+
+
+  // ADD CONTACT
+  document.getElementById("contactForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const name = document.getElementById("contactName").value.trim();
+    const phone = document.getElementById("contactPhone").value.trim();
+
+    if (!name || !phone) return;
+
+    try {
+      await addDoc(collection(db, "users", user.uid, "contacts"), {
+        name,
+        phone,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("contactForm").reset();
+
+      showMessage("contactMessage",
+        currentLanguage === "hi" ? "कॉन्टैक्ट सेव हो गया।" : "Contact saved.");
+
+    } catch (error) {
+      showMessage("contactMessage", errorText(error));
+    }
+  });
+
+
+  // LOCATION - ONLY WHEN USER CLICKS
+  document.getElementById("locationBtn").onclick = () => {
+    const message = document.getElementById("safetyMessage");
+
+    if (!navigator.geolocation) {
+      message.textContent = currentLanguage === "hi"
+        ? "आपके ब्राउज़र में Location सुविधा उपलब्ध नहीं है।"
+        : "Location is not supported by your browser.";
+      return;
+    }
+
+    message.textContent = currentLanguage === "hi"
+      ? "आपकी अनुमति का इंतजार है..."
+      : "Waiting for your permission...";
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        message.textContent =
+          (currentLanguage === "hi" ? "आपकी लोकेशन: " : "Your location: ") +
+          latitude.toFixed(5) + ", " + longitude.toFixed(5);
+
+        const mapLink = document.createElement("a");
+        mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+        mapLink.textContent = currentLanguage === "hi"
+          ? "मैप पर देखें"
+          : "View on Map";
+
+        mapLink.style.display = "block";
+        mapLink.style.color = "#69c5ff";
+        mapLink.style.marginTop = "10px";
+
+        message.appendChild(mapLink);
+      },
+      () => {
+        message.textContent = currentLanguage === "hi"
+          ? "लोकेशन नहीं मिल सकी। Browser permission चेक करें।"
+          : "Could not get location. Check browser permission.";
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000
+      }
+    );
+  };
+
+
+  // SOS DEMO ONLY
+  document.getElementById("sosBtn").onclick = () => {
+    showMessage("safetyMessage",
+      currentLanguage === "hi"
+        ? "यह केवल SOS Demo है। अभी कोई Emergency Alert या Call नहीं भेजी गई है।"
+        : "This is only an SOS Demo. No emergency alert or call has been sent.");
+  };
+
 </script>
 
 </body>
- </html>
- 
+</html>
