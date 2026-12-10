@@ -336,7 +336,15 @@ import {
  RecaptchaVerifier,
  signInWithPhoneNumber
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ onSnapshot,
+ deleteDoc,
+ doc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 /* YOUR FIREBASE CONFIG */
 const firebaseConfig = {
  apiKey: "AIzaSyAQ51R82wbNxdF455HFtXHRlLfSXJxvw_Q",
@@ -349,7 +357,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 function showStatus(message) {
@@ -566,8 +574,115 @@ document.querySelectorAll(".nav button").forEach(button => {
   $(button.dataset.page).classList.remove("hidden");
  });
 });
+ /* EMERGENCY CONTACTS - FIRESTORE */
 
-/* EMERGENCY CONTACTS - LOCAL BROWSER STORAGE */
+let contactsUnsubscribe = null;
+let firestoreContacts = [];
+
+function stopContactsListener() {
+ if (contactsUnsubscribe) {
+  contactsUnsubscribe();
+  contactsUnsubscribe = null;
+ }
+ firestoreContacts = [];
+ renderContacts();
+}
+
+function startContactsListener(user) {
+ stopContactsListener();
+
+ const contactsRef = collection(
+  db, "users", user.uid, "contacts"
+ );
+
+ contactsUnsubscribe = onSnapshot(
+  contactsRef,
+  snapshot => {
+   firestoreContacts = snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+   }));
+   renderContacts();
+  },
+  error => {
+   showStatus("Contacts लोड नहीं हुए: " + error.message);
+  }
+ );
+}
+
+function renderContacts() {
+ const list = $("contactList");
+ list.replaceChildren();
+
+ if (firestoreContacts.length === 0) {
+  const message = document.createElement("p");
+  message.className = "muted";
+  message.textContent = "अभी कोई Contact नहीं जोड़ा गया है।";
+  list.appendChild(message);
+  return;
+ }
+
+ firestoreContacts.forEach(contact => {
+  const item = document.createElement("div");
+  item.className = "contact-item";
+
+  const details = document.createElement("div");
+  details.textContent = contact.name + " — " + contact.number;
+
+  const remove = document.createElement("button");
+  remove.textContent = "Remove";
+
+  remove.onclick = async () => {
+   const user = auth.currentUser;
+   if (!user) return;
+
+   try {
+    await deleteDoc(doc(
+     db, "users", user.uid, "contacts", contact.id
+    ));
+    showStatus("Contact हटा दिया गया।");
+   } catch(error) {
+    showStatus(friendlyError(error));
+   }
+  };
+
+  item.append(details, remove);
+  list.appendChild(item);
+ });
+}
+
+$("addContactBtn").onclick = async () => {
+ const user = auth.currentUser;
+ const name = $("contactName").value.trim();
+ const number = $("contactNumber").value.trim();
+
+ if (!user) {
+  showStatus("पहले Login करें।");
+  return;
+ }
+
+ if (!name || !number) {
+  showStatus("Contact Name और Number भरें।");
+  return;
+ }
+
+ try {
+  await addDoc(
+   collection(db, "users", user.uid, "contacts"),
+   {
+    name,
+    number,
+    createdAt: serverTimestamp()
+   }
+  );
+
+  $("contactName").value = "";
+  $("contactNumber").value = "";
+  showStatus("Contact Firebase में सेव हो गया!");
+ } catch(error) {
+  showStatus(friendlyError(error));
+ }
+};
 function readContacts() {
  try {
   const saved = JSON.parse(
