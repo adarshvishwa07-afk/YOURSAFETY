@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07162e">
+<title>Your Safety</title>
+<style>
+:root{--bg:#07162e;--panel:#102747;--panel2:#16365d;--blue:#38bdf8;--red:#ef4444;--green:#22c55e;--white:#f8fafc;--muted:#b8c7dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+h1{font-size:25px;margin:8px 0;color:var(--blue)}
+h2{font-size:19px;margin:0 0 12px}
+.card{background:var(--panel);padding:18px;border-radius:18px;margin:14px 0;border:1px solid #244568}
+input,button{width:100%;padding:13px;border-radius:10px;border:0;margin:6px 0;font-size:15px}
+input{background:#eaf2ff;color:#102030}
+button{background:var(--blue);color:#062039;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);color:white;border:1px solid #42658c}
+button.danger{background:var(--red);color:white}
+button:disabled{opacity:.5}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+#sos{height:125px;border-radius:50%;width:125px;background:var(--red);color:white;font-size:23px;border:7px solid #ff9b9b;display:block;margin:18px auto}
+.item{padding:12px;background:var(--panel2);border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+#status{white-space:pre-wrap;color:#a7f3d0;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Your Safety</h1>
+    <div class="small">Your Protection, Your Control</div>
+  </div>
+  <button id="langBtn" class="secondary" style="width:auto">हिन्दी / EN</button>
+</header>
+
+<section id="authBox" class="card">
+  <h2 id="authTitle">Sign In / Create Account</h2>
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <button id="signupBtn">Create Account</button>
+  <button id="loginBtn" class="secondary">Sign In</button>
+  <p class="small">अपना अकाउंट सुरक्षित रखो। अपना पासवर्ड किसी से साझा न करें।</p>
+</section>
+
+<section id="appBox" class="hidden">
+  <section class="card">
+    <h2>My Profile</h2>
+    <input id="myName" placeholder="अपना नाम लिखें">
+    <button id="saveProfile">Save Profile</button>
+    <div class="small" id="myEmail"></div>
+  </section>
+
+  <section class="card">
+    <h2>Family Circle</h2>
+    <p class="small">एक सदस्य परिवार बनाए और बाकी सदस्य उसके Family Code से जुड़ें। सभी को अपना Your Safety अकाउंट बनाना होगा।</p>
+    <button id="createFamily">Create New Family</button>
+    <input id="familyCode" placeholder="Family Code डालें">
+    <button id="joinFamily" class="secondary">Join Family</button>
+    <div class="item">Your Family Code: <b id="myFamilyCode">अभी नहीं बना</b></div>
+    <button id="copyCode" class="secondary">Copy Family Code</button>
+    <div id="membersList"></div>
+  </section>
+
+  <section class="card">
+    <h2>Emergency SOS</h2>
+    <p class="small">SOS दबाने पर location की अनुमति माँगी जाएगी। अनुमति मिलने पर परिवार के जुड़े सदस्यों के ऐप में अलर्ट सेव होगा।</p>
+    <button id="sos" class="danger">SOS</button>
+    <div id="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Family Alerts</h2>
+    <div id="alertsList" class="small">अभी कोई नया अलर्ट नहीं।</div>
+  </section>
+
+  <button id="logout" class="secondary">Sign Out</button>
+</section>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,getDoc,collection,addDoc,
+ onSnapshot,query,where,orderBy,limit,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+/* Your Safety Firebase project configuration */
+const firebaseConfig = {
+ apiKey: "AIzaSyAQ51R82wbNxdF455HFtXHRlLfSXJxvw_Q",
+ authDomain: "yoursafety-92239.firebaseapp.com",
+ projectId: "yoursafety-92239",
+ storageBucket: "yoursafety-92239.firebasestorage.app",
+ messagingSenderId: "429576858851",
+ appId: "1:429576858851:web:b652cda64fab338b73a9d6"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let familyId=null;
+let stopMembers=null;
+let stopAlerts=null;
+let english=false;
+
+const $=id=>document.getElementById(id);
+const status=(msg)=>$("status").textContent=msg;
+
+$("signupBtn").onclick=async()=>{
+ try{
+  await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){alert(e.message)}
+};
+
+$("loginBtn").onclick=async()=>{
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+ }catch(e){alert(e.message)}
+};
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("authBox").classList.toggle("hidden",!!user);
+ $("appBox").classList.toggle("hidden",!user);
+
+ if(!user){
+  stopMembers?.();stopAlerts?.();
+  familyId=null;
+  return;
+ }
+
+ $("myEmail").textContent=user.email||"";
+ const profile=await getDoc(doc(db,"users",user.uid));
+ if(profile.exists()){
+  $("myName").value=profile.data().name||"";
+  familyId=profile.data().familyId||null;
+ }
+ refreshFamily();
+});
+
+$("saveProfile").onclick=async()=>{
+ if(!currentUser)return;
+ const name=$("myName").value.trim();
+ if(!name){alert("अपना नाम लिखें");return}
+ try{
+  await setDoc(doc(db,"users",currentUser.uid),{
+   name:name,email:currentUser.email||""
+  },{merge:true});
+  alert("Profile saved");
+  refreshFamily();
+ }catch(e){alert("Profile error: "+e.message)}
+};
+
+$("createFamily").onclick=async()=>{
+ if(!currentUser)return;
+ try{
+  if(familyId){alert("आप पहले से एक Family से जुड़े हैं।");return}
+  const familyRef=doc(collection(db,"families"));
+  await setDoc(familyRef,{
+   ownerUid:currentUser.uid,
+   createdAt:serverTimestamp()
+  });
+  await setDoc(doc(db,"families",familyRef.id,"members",currentUser.uid),{
+   uid:currentUser.uid,
+   name:$("myName").value.trim()||"Family Owner",
+   joinedAt:serverTimestamp()
+  });
+  familyId=familyRef.id;
+  await setDoc(doc(db,"users",currentUser.uid),{familyId},{merge:true});
+  refreshFamily();
+  alert("Family created. Code: "+familyId);
+ }catch(e){alert("Family create error: "+e.message)}
+};
+
+$("joinFamily").onclick=async()=>{
+ if(!currentUser)return;
+ const code=$("familyCode").value.trim();
+ if(!code){alert("Family Code डालें");return}
+ try{
+  const familyRef=doc(db,"families",code);
+  const familySnap=await getDoc(familyRef);
+  if(!familySnap.exists()){alert("यह Family Code नहीं मिला।");return}
+  const name=$("myName").value.trim();
+  if(!name){alert("पहले अपना नाम Save Profile में सेव करें।");return}
+  await setDoc(doc(db,"families",code,"members",currentUser.uid),{
+   uid:currentUser.uid,name:name,joinedAt:serverTimestamp()
+  });
+  familyId=code;
+  await setDoc(doc(db,"users",currentUser.uid),{familyId},{merge:true});
+  refreshFamily();
+  alert("आप Family से जुड़ गए हैं।");
+ }catch(e){alert("Join error: "+e.message)}
+};
+
+function refreshFamily(){
+ if(!currentUser)return;
+ stopMembers?.();stopAlerts?.();
+
+ if(!familyId){
+  $("myFamilyCode").textContent="अभी नहीं बना";
+  $("membersList").textContent="पहले Family बनाएँ या Family Code से जुड़ें।";
+  $("alertsList").textContent="Family से जुड़ने के बाद अलर्ट दिखेंगे।";
+  return;
+ }
+
+ $("myFamilyCode").textContent=familyId;
+
+ const membersRef=collection(db,"families",familyId,"members");
+ stopMembers=onSnapshot(membersRef,snap=>{
+  $("membersList").innerHTML="<h3>Family Members</h3>";
+  snap.forEach(member=>{
+   const div=document.createElement("div");
+   div.className="item";
+   div.textContent=member.data().name||"Family Member";
+   $("membersList").appendChild(div);
+  });
+ },e=>status("Members error: "+e.message));
+
+ const alertsQuery=query(
+  collection(db,"alerts"),
+  where("familyId","==",familyId),
+  orderBy("createdAt","desc"),
+  limit(20)
+ );
+
+ stopAlerts=onSnapshot(alertsQuery,snap=>{
+  $("alertsList").innerHTML="";
+  if(snap.empty){
+   $("alertsList").textContent="अभी कोई नया अलर्ट नहीं।";
+   return;
+  }
+  snap.forEach(item=>{
+   const data=item.data();
+   const div=document.createElement("div");
+   div.className="item";
+   const time=data.createdAt?.toDate?.().toLocaleString()||"अभी";
+   div.textContent="🚨 SOS ALERT — "+(data.senderName||"Family Member")+
+    " | "+time+
+    (data.latitude!=null?" | Location: "+data.latitude.toFixed(4)+", "+data.longitude.toFixed(4):"");
+   $("alertsList").prepend(div);
+  });
+ },e=>status("Alerts error: "+e.message));
+}
+
+$("copyCode").onclick=async()=>{
+ if(!familyId){alert("पहले Family बनाएँ");return}
+ try{
+  await navigator.clipboard.writeText(familyId);
+  alert("Family Code copied");
+ }catch(e){alert("Code को ऊपर से manually copy करें: "+familyId)}
+};
+
+$("sos").onclick=()=>{
+ if(!currentUser){alert("पहले Sign In करें");return}
+ if(!familyId){alert("पहले Family बनाएँ या join करें");return}
+ if(!navigator.geolocation){
+  alert("इस browser में location उपलब्ध नहीं है।");return;
+ }
+ if(!confirm("क्या आप SOS Alert भेजना चाहते हैं? आपकी location परिवार के सदस्यों के साथ साझा होगी।"))return;
+
+ status("Location permission का इंतज़ार है...");
+ navigator.geolocation.getCurrentPosition(async position=>{
+  try{
+   const profile=await getDoc(doc(db,"users",currentUser.uid));
+   const senderName=profile.data()?.name||"Family Member";
+   await addDoc(collection(db,"alerts"),{
+    familyId:familyId,
+    senderUid:currentUser.uid,
+    senderName:senderName,
+    latitude:position.coords.latitude,
+    longitude:position.coords.longitude,
+    createdAt:serverTimestamp(),
+    status:"sent"
+   });
+   status("SOS Alert परिवार के ऐप में भेज दिया गया।");
+  }catch(e){
+   status("Alert भेजने में समस्या: "+e.message);
+  }
+ },error=>{
+  status("Location नहीं मिली: "+error.message);
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+
+$("logout").onclick=()=>signOut(auth);
+
+$("langBtn").onclick=()=>{
+ english=!english;
+ $("langBtn").textContent=english?"English selected":"हिन्दी selected";
+ alert(english?"English mode selection is a preview.":"हिन्दी मोड चुना गया है।");
+};
+</script>
+</body>
+</html>
